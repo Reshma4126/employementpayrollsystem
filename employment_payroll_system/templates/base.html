@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payroll System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="container">
+    {% if session.get('logged_in') %}
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <h2>PayrollDB</h2>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/employees">Employees</a>
+        <a href="/add_employee">Add Employee</a>
+        <a href="/payroll">Payroll</a>
+        <a href="/payroll/add">Add Payroll</a>
+        <a href="/reports">Reports</a>
+        <a href="/logout">Logout</a>
+    </div>
+    <!-- MAIN CONTENT -->
+    <div class="main-content">
+    {% endif %}
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+        {% block content %}
+        {% endblock %}
+    {% if session.get('logged_in') %}
+    </div>
+    {% endif %}
+</div>
+</body>
+</html>

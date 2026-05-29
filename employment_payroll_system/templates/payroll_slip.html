@@ -1,0 +1,93 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1>Salary Slip</h1>
+
+<div style="text-align: center; margin-bottom: 20px;">
+    <button onclick="window.print()" class="btn">Print Slip</button>
+    <a href="/payroll" class="btn" style="background: #6b7280;">Back to Payroll</a>
+</div>
+
+<div class="card" style="max-width: 800px;">
+    <div style="text-align: center; padding-bottom: 20px; border-bottom: 2px solid #ccc;">
+        <h2 style="margin: 0; color: #1f2937;">SALARY SLIP</h2>
+        <p style="margin: 5px 0; color: #666;">{{ record.pay_month }}</p>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 20px 0;">
+        <div>
+            <p><strong>Employee:</strong> {{ record.emp_name }}</p>
+            <p><strong>ID:</strong> #{{ record.emp_id }}</p>
+            <p><strong>Designation:</strong> {{ record.designation }}</p>
+            <p><strong>Department:</strong> {{ record.dept_name }}</p>
+        </div>
+        <div>
+            <p><strong>Month:</strong> {{ record.pay_month }}</p>
+            <p><strong>Date:</strong> {{ record.pay_date }}</p>
+            <p><strong>Email:</strong> {{ record.email }}</p>
+        </div>
+    </div>
+
+    <div style="background: #f9fafb; padding: 15px; border-radius: 4px; margin: 20px 0;">
+        <h3 style="margin-top: 0;">Earnings (₹)</h3>
+        <table style="width: 100%;">
+            <tr>
+                <td>Basic Salary</td>
+                <td style="text-align: right;">{{ "{:,.2f}".format(record.basic_salary) }}</td>
+            </tr>
+            <tr>
+                <td>HRA</td>
+                <td style="text-align: right;">{{ "{:,.2f}".format(record.hra) }}</td>
+            </tr>
+            <tr>
+                <td>DA</td>
+                <td style="text-align: right;">{{ "{:,.2f}".format(record.da) }}</td>
+            </tr>
+            <tr>
+                <td>TA</td>
+                <td style="text-align: right;">{{ "{:,.2f}".format(record.ta) }}</td>
+            </tr>
+            <tr style="border-top: 2px solid #999; font-weight: bold;">
+                <td>Gross Salary</td>
+                <td style="text-align: right;">{{ "{:,.2f}".format(record.gross_salary) }}</td>
+            </tr>
+        </table>
+    </div>
+
+    <div style="background: #fef2f2; padding: 15px; border-radius: 4px; margin: 20px 0;">
+        <h3 style="margin-top: 0;">Deductions (₹)</h3>
+        <table style="width: 100%;">
+            <tr>
+                <td>PF</td>
+                <td style="text-align: right; color: #ef4444;">{{ "{:,.2f}".format(record.pf_deduction) }}</td>
+            </tr>
+            <tr>
+                <td>Tax</td>
+                <td style="text-align: right; color: #ef4444;">{{ "{:,.2f}".format(record.tax_deduction) }}</td>
+            </tr>
+            <tr>
+                <td>Other</td>
+                <td style="text-align: right; color: #ef4444;">{{ "{:,.2f}".format(record.other_deduction) }}</td>
+            </tr>
+            <tr style="border-top: 2px solid #999; font-weight: bold;">
+                <td>Total Deductions</td>
+                <td style="text-align: right; color: #ef4444;">{{ "{:,.2f}".format(record.pf_deduction + record.tax_deduction + record.other_deduction) }}</td>
+            </tr>
+        </table>
+    </div>
+
+    <div style="background: #f0fdf4; padding: 20px; border-radius: 4px; margin: 20px 0; text-align: center;">
+        <div style="font-size: 18px; color: #666;">NET SALARY PAYABLE</div>
+        <div style="font-size: 32px; font-weight: bold; color: #10b981; margin-top: 10px;">₹{{ "{:,.2f}".format(record.net_salary) }}</div>
+    </div>
+
+    {% if record.remarks %}
+    <div style="background: #f9fafb; padding: 15px; border-radius: 4px; margin: 20px 0;">
+        <strong>Remarks:</strong>
+        <p>{{ record.remarks }}</p>
+    </div>
+    {% endif %}
+</div>
+
+{% endblock %}

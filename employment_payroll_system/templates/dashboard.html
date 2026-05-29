@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1>Dashboard</h1>
+
+<div class="card-container">
+    <div class="card">
+        <h3>Total Employees</h3>
+        <p>{{ total_employees }}</p>
+    </div>
+    <div class="card">
+        <h3>Active Employees</h3>
+        <p>{{ active_employees }}</p>
+    </div>
+    <div class="card">
+        <h3>Departments</h3>
+        <p>{{ departments }}</p>
+    </div>
+    <div class="card">
+        <h3>Total Payroll</h3>
+        <p>₹{{ total_payroll }}</p>
+    </div>
+</div>
+
+{% endblock %}

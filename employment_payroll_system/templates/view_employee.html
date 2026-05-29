@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1>Employee Profile</h1>
+
+<div class="card" style="max-width: 800px;">
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+        <div>
+            <p><strong>Name:</strong> {{ employee.emp_name }}</p>
+            <p><strong>Email:</strong> {{ employee.email }}</p>
+            <p><strong>Phone:</strong> {{ employee.phone }}</p>
+            <p><strong>Designation:</strong> {{ employee.designation }}</p>
+        </div>
+        <div>
+            <p><strong>Department:</strong> {{ employee.dept_name }}</p>
+            <p><strong>Date of Joining:</strong> {{ employee.date_of_joining }}</p>
+            <p><strong>Status:</strong> <span style="background: {% if employee.status == 'Active' %}#10b981{% else %}#ef4444{% endif %}; color: white; padding: 4px 8px; border-radius: 4px;">{{ employee.status }}</span></p>
+        </div>
+    </div>
+</div>
+
+<h2 style="margin-top: 30px;">Payroll History</h2>
+{% if payroll_history %}
+<div class="card">
+    <table>
+        <thead>
+            <tr>
+                <th>Month</th>
+                <th>Basic</th>
+                <th>Gross Salary</th>
+                <th>Deductions</th>
+                <th>Net Salary</th>
+                <th>Slip</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for p in payroll_history %}
+            <tr>
+                <td>{{ p.pay_month }}</td>
+                <td>₹{{ "{:,.0f}".format(p.basic_salary) }}</td>
+                <td>₹{{ "{:,.0f}".format(p.gross_salary) }}</td>
+                <td style="color: #ef4444;">-₹{{ "{:,.0f}".format(p.pf_deduction + p.tax_deduction + p.other_deduction) }}</td>
+                <td style="color: #10b981; font-weight: bold;">₹{{ "{:,.0f}".format(p.net_salary) }}</td>
+                <td><a href="/payroll/slip/{{ p.payroll_id }}" style="color: #2563eb; text-decoration: none;">View</a></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+<div class="card">
+    <p style="color: #666;">No payroll records found.</p>
+</div>
+{% endif %}
+
+<a href="/employees" class="btn" style="margin-top: 20px;">Back to Employees</a>
+
+{% endblock %}

@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1>Edit Employee #{{ employee.emp_id }}</h1>
+
+<div style="max-width: 600px; background: white; padding: 20px; border-radius: 8px;">
+    <form method="POST" style="display: grid; gap: 15px;">
+        <div>
+            <label style="display: block; font-weight: bold; margin-bottom: 5px;">Full Name *</label>
+            <input type="text" name="emp_name" value="{{ employee.emp_name }}" required style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px;">
+        </div>
+
+        <div>
+            <label style="display: block; font-weight: bold; margin-bottom: 5px;">Email *</label>
+            <input type="email" name="email" value="{{ employee.email }}" required style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px;">
+        </div>
+
+        <div>
+            <label style="display: block; font-weight: bold; margin-bottom: 5px;">Phone</label>
+            <input type="text" name="phone" value="{{ employee.phone }}" style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px;">
+        </div>
+
+        <div>
+            <label style="display: block; font-weight: bold; margin-bottom: 5px;">Designation *</label>
+            <input type="text" name="designation" value="{{ employee.designation }}" required style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px;">
+        </div>
+
+        <div>
+            <label style="display: block; font-weight: bold; margin-bottom: 5px;">Department *</label>
+            <select name="dept_id" required style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px;">
+                {% for dept in departments %}
+                <option value="{{ dept.dept_id }}" {% if dept.dept_id == employee.dept_id %}selected{% endif %}>{{ dept.dept_name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div>
+            <label style="display: block; font-weight: bold; margin-bottom: 5px;">Date of Joining *</label>
+            <input type="date" name="date_of_joining" value="{{ employee.date_of_joining }}" required style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px;">
+        </div>
+
+        <div>
+            <label style="display: block; font-weight: bold; margin-bottom: 5px;">Status</label>
+            <select name="status" style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px;">
+                <option value="Active" {% if employee.status == 'Active' %}selected{% endif %}>Active</option>
+                <option value="Inactive" {% if employee.status == 'Inactive' %}selected{% endif %}>Inactive</option>
+            </select>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px;">
+            <button type="submit" class="btn">Update Employee</button>
+            <a href="/employees" class="btn" style="background: #6b7280; text-align: center; line-height: 40px; text-decoration: none;">Cancel</a>
+        </div>
+    </form>
+</div>
+
+{% endblock %}

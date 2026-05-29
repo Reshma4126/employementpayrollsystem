@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1>Add Payroll Record</h1>
+
+<div style="max-width: 700px; background: white; padding: 20px; border-radius: 8px;">
+    <form method="POST" style="display: grid; gap: 15px;">
+        <div>
+            <label style="display: block; font-weight: bold; margin-bottom: 5px;">Employee *</label>
+            <select name="emp_id" required style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px;">
+                <option value="">-- Select Employee --</option>
+                {% for emp in employees %}
+                <option value="{{ emp.emp_id }}">{{ emp.emp_name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div style="background: #f9fafb; padding: 15px; border-radius: 4px; margin: 10px 0;">
+            <h3 style="margin-top: 0;">Earnings (₹)</h3>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                <div>
+                    <label style="display: block; font-weight: bold; margin-bottom: 5px;">Basic Salary *</label>
+                    <input type="number" name="basic_salary" step="0.01" required style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px;">
+                </div>
+                <div>
+                    <label style="display: block; font-weight: bold; margin-bottom: 5px;">HRA</label>
+                    <input type="number" name="hra" step="0.01" style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px;">
+                </div>
+                <div>
+                    <label style="display: block; font-weight: bold; margin-bottom: 5px;">DA</label>
+                    <input type="number" name="da" step="0.01" style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px;">
+                </div>
+                <div>
+                    <label style="display: block; font-weight: bold; margin-bottom: 5px;">TA</label>
+                    <input type="number" name="ta" step="0.01" style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px;">
+                </div>
+            </div>
+        </div>
+
+        <div style="background: #f9fafb; padding: 15px; border-radius: 4px; margin: 10px 0;">
+            <h3 style="margin-top: 0;">Deductions (₹)</h3>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                <div>
+                    <label style="display: block; font-weight: bold; margin-bottom: 5px;">PF Deduction</label>
+                    <input type="number" name="pf_deduction" step="0.01" style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px;">
+                </div>
+                <div>
+                    <label style="display: block; font-weight: bold; margin-bottom: 5px;">Tax Deduction</label>
+                    <input type="number" name="tax_deduction" step="0.01" style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px;">
+                </div>
+                <div>
+                    <label style="display: block; font-weight: bold; margin-bottom: 5px;">Other Deduction</label>
+                    <input type="number" name="other_deduction" step="0.01" style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px;">
+                </div>
+            </div>
+        </div>
+
+        <div style="background: #f9fafb; padding: 15px; border-radius: 4px; margin: 10px 0;">
+            <h3 style="margin-top: 0;">Payroll Details</h3>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                <div>
+                    <label style="display: block; font-weight: bold; margin-bottom: 5px;">Month *</label>
+                    <input type="text" name="pay_month" placeholder="May 2025" required style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px;">
+                </div>
+                <div>
+                    <label style="display: block; font-weight: bold; margin-bottom: 5px;">Date *</label>
+                    <input type="date" name="pay_date" required style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px;">
+                </div>
+            </div>
+            <div style="margin-top: 15px;">
+                <label style="display: block; font-weight: bold; margin-bottom: 5px;">Remarks</label>
+                <textarea name="remarks" style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; min-height: 80px;"></textarea>
+            </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px;">
+            <button type="submit" class="btn">Add Payroll</button>
+            <a href="/payroll" class="btn" style="background: #6b7280; text-align: center; line-height: 40px; text-decoration: none;">Cancel</a>
+        </div>
+    </form>
+</div>
+
+{% endblock %}

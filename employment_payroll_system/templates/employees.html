@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+    <h1>All Employees</h1>
+    <a href="/employees/add" class="btn">+ Add Employee</a>
+</div>
+
+<div class="card">
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Designation</th>
+                <th>Department</th>
+                <th>Joining</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for emp in employees %}
+            <tr>
+                <td>#{{ emp.emp_id }}</td>
+                <td>{{ emp.emp_name }}</td>
+                <td>{{ emp.email }}</td>
+                <td>{{ emp.phone }}</td>
+                <td>{{ emp.designation }}</td>
+                <td>{{ emp.dept_name }}</td>
+                <td>{{ emp.date_of_joining }}</td>
+                <td><span style="background: {% if emp.status == 'Active' %}#10b981{% else %}#ef4444{% endif %}; color: white; padding: 4px 8px; border-radius: 4px; font-size: 12px;">{{ emp.status }}</span></td>
+                <td>
+                    <div class="action-buttons">
+                        <a href="/employees/view/{{ emp.emp_id }}" class="btn-action btn-view">View</a>
+                        <a href="/employees/edit/{{ emp.emp_id }}" class="btn-action btn-edit">Edit</a>
+                        <form method="POST" action="/employees/delete/{{ emp.emp_id }}" style="display: inline;" onsubmit="return confirm('Delete this employee?');"><button type="submit" class="btn-action btn-delete">Delete</button></form>
+                    </div>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="9" style="text-align: center; color: #666; padding: 20px;">No employees found.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

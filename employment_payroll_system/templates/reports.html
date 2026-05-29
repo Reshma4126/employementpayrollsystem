@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1>Reports & Analytics</h1>
+
+<h2 style="margin-top: 30px;">Department-wise Payroll Report</h2>
+
+<div class="card">
+    <table>
+            <thead>
+                <tr>
+                    <th>Department</th>
+                    <th>Employees</th>
+                    <th>Total Payroll</th>
+                    <th>Avg Salary</th>
+                    <th>Max Salary</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in dept_report %}
+                <tr>
+                    <td>{{ row.dept_name }}</td>
+                    <td>{{ row.total_employees }}</td>
+                    <td style="color: #10b981; font-weight: bold;">₹{{ "{:,.0f}".format(row.total_payroll or 0) }}</td>
+                    <td>₹{{ "{:,.0f}".format(row.avg_salary or 0) }}</td>
+                    <td>₹{{ "{:,.0f}".format(row.max_salary or 0) }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+<h2 style="margin-top: 30px;">Monthly Payroll Trend</h2>
+
+<div class="card">
+    <table>
+        <thead>
+            <tr>
+                <th>Month</th>
+                <th>Records</th>
+                <th>Gross Payroll</th>
+                <th>Net Payroll</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in monthly_report %}
+            <tr>
+                <td>{{ row.pay_month }}</td>
+                <td>{{ row.records }}</td>
+                <td>₹{{ "{:,.0f}".format(row.total_gross or 0) }}</td>
+                <td style="color: #10b981; font-weight: bold;">₹{{ "{:,.0f}".format(row.total_net or 0) }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

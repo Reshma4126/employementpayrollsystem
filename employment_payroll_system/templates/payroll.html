@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+    <h1>Payroll Records</h1>
+    <a href="/payroll/add" class="btn">+ Add Payroll</a>
+</div>
+
+<div class="card">
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Employee</th>
+                <th>Department</th>
+                <th>Basic</th>
+                <th>Gross</th>
+                <th>Deductions</th>
+                <th>Net Salary</th>
+                <th>Month</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for rec in payroll_records %}
+            <tr>
+                <td>#{{ rec.payroll_id }}</td>
+                <td>{{ rec.emp_name }}</td>
+                <td>{{ rec.dept_name }}</td>
+                <td>₹{{ "{:,.0f}".format(rec.basic_salary) }}</td>
+                <td>₹{{ "{:,.0f}".format(rec.gross_salary) }}</td>
+                <td style="color: #ef4444;">-₹{{ "{:,.0f}".format(rec.pf_deduction + rec.tax_deduction + rec.other_deduction) }}</td>
+                <td style="color: #10b981; font-weight: bold;">₹{{ "{:,.0f}".format(rec.net_salary) }}</td>
+                <td>{{ rec.pay_month }}</td>
+                <td>
+                    <div class="action-buttons">
+                        <a href="/payroll/slip/{{ rec.payroll_id }}" class="btn-action btn-view">View Slip</a>
+                        <form method="POST" action="/payroll/delete/{{ rec.payroll_id }}" style="display: inline;" onsubmit="return confirm('Delete this payroll record?');"><button type="submit" class="btn-action btn-delete">Delete</button></form>
+                    </div>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="9" style="text-align: center; color: #666; padding: 20px;">No payroll records found.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}
